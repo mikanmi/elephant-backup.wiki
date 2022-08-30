@@ -1,3 +1,6 @@
+# Elephant Backup Wiki
+
+
 ## Snapshot algorithm
 
 ### The Elementary Strategy.
@@ -27,6 +30,17 @@ When launched:
       1. Destroy the number of over 104 of snapshots from now.
 
 Keep-Interval: hour-snapshots is 1 hour, day-snapshots is 1 day.
+
+### Snapshot Name
+
+elephant-\<year\>-\<month\>-\<day\>-\<hour munite second\>
+
+e.g., `elephant-2022-08-30-120031`
+
+## Misc
+
+- NPM prohibits to run NPM scripts on **root** user.
+See investigate the NPM's prohibition: <https://tech.yappli.io/entry/npm7_douser>
 
 ## Useful command
 
