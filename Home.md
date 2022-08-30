@@ -22,14 +22,14 @@ When launched:
 1. Destroy snapshots on every period.
    - day-snapshots and week-snapshots
       1. The current time is a long long ago.
-      1. Find-EARLIEST: Find the earliest snapshot from the current time and **keep** the found snapshot.
+      1. Find-Earliest: Find the earliest snapshot from the current time and **keep** the found snapshot.
       1. Stay the _Keep-Interval_ time from the time of the found snapshot created. hint: The current time moves.
-      1. Go to Find-EARLIEST until the the last snapshot in the period.
+      1. Go to Find-Earliest until the the last snapshot in the period.
       1. Destroy not found snapshots in the period.
    - Destroy snapshots in the earliest period.
       1. Destroy the number of over 104 of snapshots from now.
 
-Keep-Interval: hour-snapshots is 1 hour, day-snapshots is 1 day.
+_Keep-Interval_: _Hour-Snapshots_ is 1 hour, _Day-Snapshots_ is 1 day.
 
 ### Snapshot Name
 
