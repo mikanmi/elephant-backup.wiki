@@ -28,23 +28,6 @@ When launched:
 
 Keep-Interval: hour-snapshots is 1 hour, day-snapshots is 1 day.
 
-- 1 day snapshot
-  
-
-
-keep 1 week for 104 weeks
-30日以後に、1週間おきに、104個のスナップショットを保持する。
-OK
-
-keep 1 day for 30 days
-1日以後に、1日おきに、30個のスナップショットを保持する。
-OK
-
-keep 1 hour for 24 hours
-1時間ごとに、スナップショットを取得する。
-OK
-
-
 ## Useful command
 
 - Destroy many snapshots:
