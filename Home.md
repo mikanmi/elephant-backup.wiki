@@ -5,9 +5,9 @@
 
 ### The Elementary Strategy.
 
-- keep 1 hour snapshot for 24 hours.
-- keep 1 day snapshot for 30 days.
-- keep 1 week snapshot for 104 weeks.
+- keep a 1-hour snapshot for 24 hours.
+- keep a 1-day snapshot for 30 days.
+- keep a 1-week snapshot for 104 weeks.
 
 ### The Keeping-Snapshots Algorithm.
 
@@ -15,19 +15,20 @@ Launch a program every 1 hour with a timer.
 
 When launched:
 1. Take a snapshot.
-1. Separate snapshot with the 3 periods:
-   - _Hour-Snapshots_: within previous 24 hours
-   - _Day-Snapshots_: previous 24 hours to 30 days
-   - _Week-Snapshots_: previous 30 days to a long long time ago
+1. Separate the previous snapshots between the 3 periods:
+   - _Hour-Snapshots_: within the previous 24 hours
+   - _Day-Snapshots_: last 24 hours to 30 days
+   - _Week-Snapshots_: last 30 days to a long long time ago
 1. Destroy snapshots on every period.
-   - day-snapshots and week-snapshots
-      1. The current time is a long long ago.
-      1. Find-Earliest: Find the earliest snapshot from the current time and **keep** the found snapshot.
-      1. Stay the _Keep-Interval_ time from the time of the found snapshot created. hint: The current time moves.
-      1. Go to Find-Earliest until the the last snapshot in the period.
-      1. Destroy not found snapshots in the period.
-   - Destroy snapshots in the earliest period.
-      1. Destroy the number of over 104 of snapshots from now.
+   - _Day-Snapshots_ and _Week-Snapshots_:
+      1. The current time is a long long time ago.
+      1. _Find-Earliest_: Find the earliest snapshot from the current time to the future and **KEEP** the found snapshot.
+      1. Move the current time to the time when the found snapshot was created.
+      1. Spend the _Keep-Interval_ time. Hint: The current time moves.
+      1. Go to _Find-Earliest_ while the current time is in the period.
+      1. Destroy no-keep snapshots in the period.
+   - Destroy snapshots in the earliest period:
+      1. Destroy the snapshots of more than 104.
 
 _Keep-Interval_: _Hour-Snapshots_ is 1 hour, _Day-Snapshots_ is 1 day.
 
