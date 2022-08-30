@@ -16,9 +16,9 @@ Launch a program every 1 hour with a timer.
 When launched:
 1. Take a snapshot.
 1. Separate the previous snapshots between the 3 periods:
-   - _Hour-Snapshots_: within the previous 24 hours
-   - _Day-Snapshots_: last 24 hours to 30 days
-   - _Week-Snapshots_: last 30 days to a long long time ago
+   - _Hour-Snapshots_: within the previous 24 hours.
+   - _Day-Snapshots_: last 24 hours to 30 days.
+   - _Week-Snapshots_: last 30 days to a long long time ago.
 1. Destroy snapshots on every period.
    - _Day-Snapshots_ and _Week-Snapshots_:
       1. The current time is a long long time ago.
