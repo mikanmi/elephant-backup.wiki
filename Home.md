@@ -35,7 +35,7 @@ _Keep-Interval_: _Hour-Snapshots_ is 1 hour, _Day-Snapshots_ is 1 day.
 
 elephant-\<year\>-\<month\>-\<day\>-\<hour munite second\>
 
-e.g., `elephant-2022-08-30-120031`
+The name of snapshot is `elephant-2022-08-30-120031` when you take a snapshot at 12:00:31 on 2022/AUG/30.
 
 ## Misc
 
