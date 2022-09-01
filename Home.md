@@ -27,7 +27,7 @@ When launched:
    1. Move the current time to the time when the found snapshot was created.
    1. Spend the _Keep-Interval_ time. Hint: The current time moves.
    1. Go to _Find-Earliest_ if the current time is in the generation.
-   1. Destroy no-keep snapshots in the period.
+   1. Destroy no-keep snapshots in the generation.
 1. Destroy snapshots of the _Old_ generation:
    1. The same process as the _Middle_ generation.
    1. Destroy the snapshots of more than 104 from the near time.
