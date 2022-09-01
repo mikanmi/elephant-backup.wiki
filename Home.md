@@ -3,7 +3,7 @@
 
 ## Snapshot algorithm
 
-### The Take and Dispose Snapshot Strategy.
+### The Take and Destroy Snapshot Strategy.
 
 Take a snapshot every 1 hour.
 Keep the previous snapshots:
@@ -20,21 +20,19 @@ When launched:
 1. Separate the previous snapshots with young, middle, and old generations:
    - _Young_: within the previous 24 hours.
    - _Middle_: last 24 hours to last 30 days.
-   - _Old_: last 30 days to infinity past.
-1. Destroy snapshots on the _Young_ generation:
+   - _Old_: last 30 days to the infinity past.
+1. Destroy snapshots on the _Middle_ generation:
+   1. The current time is the infinity past.
+   1. _Find-Earliest_: Find the earliest snapshot from the current time to the future and **KEEP** the found snapshot.
+   1. Move the current time to the time when the found snapshot was created.
+   1. Spend the _Keep-Interval_ time. Hint: The current time moves.
+   1. Go to _Find-Earliest_ if the current time is in the generation.
+   1. Destroy no-keep snapshots in the period.
+1. Destroy snapshots on the _Old_ generation:
+   1. The same process as the _Middle_ generation.
+   1. Destroy the snapshots of more than 104 from last 30 days.
 
-1. Destroy snapshots on every period.
-   - _Day-Snapshots_ and _Week-Snapshots_:
-      1. The current time is a long long time ago.
-      1. _Find-Earliest_: Find the earliest snapshot from the current time to the future and **KEEP** the found snapshot.
-      1. Move the current time to the time when the found snapshot was created.
-      1. Spend the _Keep-Interval_ time. Hint: The current time moves.
-      1. Go to _Find-Earliest_ while the current time is in the period.
-      1. Destroy no-keep snapshots in the period.
-   - Destroy snapshots in the earliest period:
-      1. Destroy the snapshots of more than 104.
-
-_Keep-Interval_: _Hour-Snapshots_ is 1 hour, _Day-Snapshots_ is 1 day.
+_Keep-Interval_: _Middle is 1 day, _Old_ is 1 week.
 
 ### Snapshot Name
 
