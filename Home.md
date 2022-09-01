@@ -21,16 +21,16 @@ When launched:
    - _Young_: within the previous 24 hours.
    - _Middle_: last 24 hours to last 30 days.
    - _Old_: last 30 days to the infinity past.
-1. Destroy snapshots on the _Middle_ generation:
+1. Destroy snapshots of the _Middle_ generation:
    1. The current time is the infinity past.
    1. _Find-Earliest_: Find the earliest snapshot from the current time to the future and **KEEP** the found snapshot.
    1. Move the current time to the time when the found snapshot was created.
    1. Spend the _Keep-Interval_ time. Hint: The current time moves.
    1. Go to _Find-Earliest_ if the current time is in the generation.
    1. Destroy no-keep snapshots in the period.
-1. Destroy snapshots on the _Old_ generation:
+1. Destroy snapshots of the _Old_ generation:
    1. The same process as the _Middle_ generation.
-   1. Destroy the snapshots of more than 104 from last 30 days.
+   1. Destroy the snapshots of more than 104 from the near time.
 
 _Keep-Interval_: _Middle is 1 day, _Old_ is 1 week.
 
