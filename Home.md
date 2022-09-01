@@ -3,11 +3,13 @@
 
 ## Snapshot algorithm
 
-### The Elementary Strategy.
+### The Take and Dispose Snapshot Strategy.
 
-- keep a 1-hour snapshot for 24 hours.
-- keep a 1-day snapshot for 30 days.
-- keep a 1-week snapshot for 104 weeks.
+Take a snapshot every 1 hour.
+Keep the previous snapshots:
+- A 1-hour snapshot for 24 hours.
+- A 1-day snapshot for 30 days.
+- A 1-week snapshot for 104 weeks.
 
 ### The Keeping-Snapshots Algorithm.
 
@@ -15,10 +17,12 @@ Launch a program every 1 hour with a timer.
 
 When launched:
 1. Take a snapshot.
-1. Separate the previous snapshots between the 3 periods:
-   - _Hour-Snapshots_: within the previous 24 hours.
-   - _Day-Snapshots_: last 24 hours to 30 days.
-   - _Week-Snapshots_: last 30 days to a long long time ago.
+1. Separate the previous snapshots with young, middle, and old generations:
+   - _Young_: within the previous 24 hours.
+   - _Middle_: last 24 hours to last 30 days.
+   - _Old_: last 30 days to infinity past.
+1. Destroy snapshots on the _Young_ generation:
+
 1. Destroy snapshots on every period.
    - _Day-Snapshots_ and _Week-Snapshots_:
       1. The current time is a long long time ago.
