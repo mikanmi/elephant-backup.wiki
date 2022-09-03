@@ -61,13 +61,13 @@ Change the systemd unit to assign the current directory to root's Home directory
 Put out log messages to 
 
 - the super user:
-   Both of
-   /var/log/elephant-backup.log and
-   the current directory.
+   Both of  
+   /var/log/elephant-backup.log and  
+   the current directory.  
 
-- a normal user:
-   the current directory.
-   warning delete the log file to a normal user and  if not permit to write an existing log file.
+- a normal user:  
+   the current directory.  
+   warning delete the log file to a normal user and if not permit to write an existing log file.  
 
 
 ## Misc
