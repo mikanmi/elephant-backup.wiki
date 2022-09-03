@@ -40,6 +40,34 @@ elephant-\<year\>-\<month\>-\<day\>-\<hour munite second\>
 
 The name of snapshot is `elephant-2022-08-30-120031` when you take a snapshot at 12:00:31 on 2022/AUG/30.
 
+## Log 
+
+Discussion:
+
+Put out log messages to
+- the current directory.
+   a normal user launch  
+   the super user launch  
+
+- /var/log/elephant-backup.log
+   the super user launch  
+   the systemd launch on the super user  
+   systemd specifies the current directory is somewhere, can specify the current directory.
+
+Result:
+
+Change the systemd unit to assign the current directory to root's Home directory.
+
+Put out log messages to 
+
+- the super user:
+   Both of
+   /var/log/elephant-backup.log and
+   the current directory.
+
+- a normal user:
+   the current directory.
+
 ## Misc
 
 - NPM prohibits to run NPM scripts on **root** user.
