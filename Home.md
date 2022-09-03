@@ -67,6 +67,8 @@ Put out log messages to
 
 - a normal user:
    the current directory.
+   warning delete the log file to a normal user and  if not permit to write an existing log file.
+
 
 ## Misc
 
