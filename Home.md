@@ -42,7 +42,7 @@ The name of snapshot is `elephant-2022-08-30-120031` when you take a snapshot at
 
 ## Log 
 
-Create a log file with linux permission which a normal user write.
+Create a log file with the permission which user write.
 
 ## Misc
 
