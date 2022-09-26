@@ -1,6 +1,5 @@
 # Elephant Backup Wiki
 
-
 ## Snapshot algorithm
 
 ### The Take and Destroy Snapshot Strategy.
@@ -36,20 +35,31 @@ _Keep-Interval_: _Middle is 1 day, _Old_ is 1 week.
 
 ### Snapshot Name
 
-elephant-\<year\>-\<month\>-\<day\>-\<hour munite second\>
+Elephant Backup has the snapshot name format.
 
-The name of snapshot is `elephant-2022-08-30-120031` when you take a snapshot at 12:00:31 on 2022/AUG/30.
+```
+elephant-<year>-<month>-<day>-<hour munite second>
+```
+
+e.g., the name of snapshot is `elephant-2022-08-30-120031` when you take a snapshot at 12:00:31 on 2022/AUG/30.
 
 ## Log 
 
-Create a log file with the permission which user write.
+Create the log file with:
+- the `/var/log/elephant-backup.log` path.
+- the permission which normal users write.
 
 ## Misc
 
-- NPM prohibits to run NPM scripts on **root** user.
-See investigate the NPM's prohibition: <https://tech.yappli.io/entry/npm7_douser>
+### npm's `npm-run-script`
 
-## Useful command
+npm's [`npm-run-script`](https://docs.npmjs.com/cli/v8/commands/npm-run-script) does not launch under the super user.
+
+npm-run-script means not only `npm run start`, but also `npm start`.
+
+See the **@baco16g**'s at _Yappli, inc._ repot : <https://tech.yappli.io/entry/npm7_douser>.
+
+### Useful command
 
 - Destroy many snapshots:
 
@@ -58,6 +68,24 @@ See investigate the NPM's prohibition: <https://tech.yappli.io/entry/npm7_douser
   ```bash
   zfs list -t snapshot pool1 -o name  | grep pool1@elephant | xargs -I {} sudo zfs destroy -r {}
   ```
+
+### Install Nodejs
+
+Install node.js on Ubuntu Linux.
+
+```bash
+curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
+Uninstall node.js on Ubuntu Linux.
+
+```bash
+sudo apt-get purge nodejs
+sudo rm -r /etc/apt/sources.list.d/nodesource.list
+```
+
+See [Installing Node.js via package manager](https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions) on other platforms.
 
 ## TODO
 
