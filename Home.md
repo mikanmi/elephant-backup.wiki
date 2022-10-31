@@ -31,7 +31,7 @@ When launched:
    1. The same process as the _Middle_ generation.
    1. Destroy the snapshots of more than 104 from the near time.
 
-_Keep-Interval_: _Middle is 1 day, _Old_ is 1 week.
+_Keep-Interval_: _Middle_ is 1 day, _Old_ is 1 week.
 
 ### Snapshot Name
 
